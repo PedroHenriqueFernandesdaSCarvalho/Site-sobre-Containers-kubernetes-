@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudNative.edu | Domine o Universo dos Containers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#b1b5bf",
+                    "surface-container-lowest": "#090f13",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "on-secondary-fixed-variant": "#42474f",
+                    "tertiary": "#c3c6cf",
+                    "surface-tint": "#b2c5ff",
+                    "tertiary-fixed-dim": "#c3c6cf",
+                    "surface-container-low": "#161c21",
+                    "inverse-surface": "#dde3e9",
+                    "inverse-on-surface": "#2b3136",
+                    "tertiary-fixed": "#dfe2eb",
+                    "on-surface": "#dde3e9",
+                    "tertiary-container": "#6f737b",
+                    "secondary": "#c2c7d0",
+                    "on-tertiary-fixed-variant": "#43474e",
+                    "on-surface-variant": "#c3c6d6",
+                    "surface-container": "#1a2025",
+                    "surface-container-highest": "#2f363a",
+                    "surface-bright": "#343a3f",
+                    "outline-variant": "#434654",
+                    "on-primary-fixed": "#001848",
+                    "surface": "#0e1418",
+                    "on-primary": "#002b73",
+                    "on-tertiary": "#2d3137",
+                    "inverse-primary": "#0b56cf",
+                    "on-tertiary-container": "#f9f9ff",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c2c7d0",
+                    "surface-variant": "#2f363a",
+                    "secondary-container": "#42474f",
+                    "outline": "#8d909f",
+                    "secondary-fixed": "#dee2ec",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-tertiary-fixed": "#181c22",
+                    "on-background": "#dde3e9",
+                    "surface-dim": "#0e1418",
+                    "on-primary-container": "#faf9ff",
+                    "primary-container": "#326ce5",
+                    "error-container": "#93000a",
+                    "primary": "#b2c5ff",
+                    "on-error": "#690005",
+                    "surface-container-high": "#242b2f",
+                    "on-secondary": "#2c3138",
+                    "primary-fixed": "#dae2ff",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed": "#171c23",
+                    "background": "#0e1418"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "xs": "4px",
+                    "xl": "80px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0e1418; color: #dde3e9; }
+        .glass-card { background: #1a2025; border: 1px solid #434654; }
+        .accent-gradient { background: linear-gradient(135deg, #326ce5 0%, #b2c5ff 100%); }
+        .mesh-bg {
+            background-image: radial-gradient(at 0% 0%, rgba(50, 108, 229, 0.15) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(178, 197, 255, 0.1) 0px, transparent 50%);
+        }
+        .pipeline-dot::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -40px;
+            width: 2px;
+            height: 40px;
+            background: #434654;
+            transform: translateX(-50%);
+        }
+        .pipeline-dot:last-child::after { display: none; }
+        @media (max-width: 768px) {
+            .pipeline-dot::after { display: none; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto w-full">
+<div class="flex items-center gap-xs cursor-pointer active:scale-95 transition-transform">
+<span class="text-headline-md font-headline-md font-bold text-primary">CloudNative.edu</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="#oquee">O QUE É?</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="#arquitetura">ARQUITETURA</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="#seguranca">SEGURANÇA</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="#comousar">COMO USAR</a>
+</nav>
+<button class="bg-primary-container text-on-primary-container px-md py-xs rounded-lg font-bold hover:opacity-90 transition-opacity active:scale-95">
+            Get Started
+        </button>
+</div>
+</header>
+<main class="pt-[80px]">
+<!-- Hero Section -->
+<section class="relative min-h-[600px] flex items-center mesh-bg px-gutter">
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-lg items-center">
+<div class="space-y-md">
+<div class="inline-flex items-center gap-xs px-sm py-1 bg-surface-container-highest border border-outline-variant rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">New: Kubernetes v1.30 Guide</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl md:text-[64px] text-on-surface leading-none">
+                    Domine o <span class="text-primary italic">Universo</span> dos Containers
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[500px]">
+                    Aprenda a orquestrar aplicações em escala global com tecnologias Cloud Native. O futuro da infraestrutura está aqui.
+                </p>
+<div class="flex flex-wrap gap-sm">
+<button class="accent-gradient text-white px-lg py-sm rounded-lg font-bold text-body-md hover:shadow-[0_0_20px_rgba(50,108,229,0.4)] transition-all">
+                        Começar Agora
+                    </button>
+<button class="border border-outline-variant text-on-surface px-lg py-sm rounded-lg font-bold text-body-md hover:bg-surface-container transition-colors">
+                        Ver Documentação
+                    </button>
+</div>
+</div>
+<div class="relative hidden md:block">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="glass-card rounded-xl p-md relative overflow-hidden border-primary/30">
+<div class="flex items-center justify-between border-b border-outline-variant pb-sm mb-md">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+</div>
+<span class="text-code-sm font-code-sm text-outline">deployment.yaml</span>
+</div>
+<pre class="text-code-sm font-code-sm text-primary-fixed-dim leading-relaxed"><span class="text-secondary">apiVersion:</span> apps/v1
+<span class="text-secondary">kind:</span> Deployment
+<span class="text-secondary">metadata:</span>
+  <span class="text-secondary">name:</span> cloud-native-app
+<span class="text-secondary">spec:</span>
+  <span class="text-secondary">replicas:</span> 3
+  <span class="text-secondary">selector:</span>
+    <span class="text-secondary">matchLabels:</span>
+      <span class="text-secondary">app:</span> web
+  <span class="text-secondary">template:</span>
+    <span class="text-secondary">metadata:</span>
+      <span class="text-secondary">labels:</span>
+        <span class="text-secondary">app:</span> web</pre>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: O que é? (Expanded) -->
+<section class="py-xl px-gutter bg-surface-container-lowest" id="oquee">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-lg items-center">
+<div class="aspect-square glass-card rounded-2xl overflow-hidden relative group order-last md:order-first">
+<img alt="Technical visualization of containers and orchestrator" class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ZSegzuXZxvJiMBVXM8PC5VvvYFTyBqhph8hp5c0y02FmP6Zs8C_V4jm-BXem_bQP_ciU8p43E-l2kDMI5HfvgmiMUt76qJmAQW5hPrRtMpgpMI_6dhq7NPsKBTyqCdlbm2hTZBP5sBkBFonIqs7-dAoEMonPl5fN_ZAJ5tOL7Htt30vKumKlG21brUW3NBtC-rA1zDuY24AVsuJGlLyvpwGSWUd9VQWlf37_3Srou6ZpRs-sCelyVDFFkQO1i0V2Bu0GcjiNHYH3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">O que é o Kubernetes?</h2>
+<div class="space-y-sm">
+<p class="text-body-md text-on-surface-variant">
+                            O <strong>Kubernetes (K8s)</strong> não é apenas uma ferramenta de containers, é um sistema operacional para o cluster, dividindo-se em duas camadas fundamentais:
+                        </p>
+<ul class="space-y-xs list-none">
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-primary text-sm mt-1">check_circle</span>
+<span class="text-body-md text-on-surface-variant"><strong>Control Plane:</strong> O "cérebro" do cluster. Composto pelo <em>API Server</em> (porta de entrada), <em>etcd</em> (banco de dados de estado), <em>Scheduler</em> (decisor de alocação) e <em>Controller Manager</em>.</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-primary text-sm mt-1">check_circle</span>
+<span class="text-body-md text-on-surface-variant"><strong>Worker Nodes:</strong> Máquinas (físicas ou virtuais) que realmente executam as aplicações dentro de Pods, gerenciadas pelo <em>Kubelet</em>.</span>
+</li>
+</ul>
+</div>
+<div class="grid gap-sm">
+<div class="flex gap-md p-md glass-card rounded-xl">
+<h4 class="font-bold text-on-surface">Isolamento &amp; Padronização</h4>
+<p class="text-on-surface-variant text-sm">Aplicações rodam em sandboxes isoladas seguindo os padrões OCI (Open Container Initiative).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Para que serve? (Expanded) -->
+<section class="py-xl px-gutter" id="serventia">
+<div class="max-w-container-max mx-auto text-center mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Para que serve?</h2>
+<p class="text-on-surface-variant max-w-[700px] mx-auto">A orquestração resolve problemas complexos de sistemas distribuídos de forma nativa e automatizada.</p>
+</div>
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="glass-card p-lg rounded-xl border-t-2 border-t-primary hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md">health_and_safety</span>
+<h3 class="font-bold text-lg text-on-surface mb-sm">Self-healing</h3>
+<p class="text-on-surface-variant text-sm">Auto-recuperação contínua. Se um container falha ou um node morre, o K8s reinicia ou reprograma as cargas de trabalho instantaneamente.</p>
+</div>
+<div class="glass-card p-lg rounded-xl border-t-2 border-t-primary hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md">expand_content</span>
+<h3 class="font-bold text-lg text-on-surface mb-sm">Horizontal Scaling</h3>
+<p class="text-on-surface-variant text-sm">Escalabilidade horizontal baseada em métricas como CPU ou tráfego (HPA), garantindo performance sob demanda.</p>
+</div>
+<div class="glass-card p-lg rounded-xl border-t-2 border-t-primary hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md">update</span>
+<h3 class="font-bold text-lg text-on-surface mb-sm">Rollouts &amp; Rollbacks</h3>
+<p class="text-on-surface-variant text-sm">Atualize aplicações sem downtime. Se algo der errado, volte para a versão anterior com um único comando.</p>
+</div>
+<div class="glass-card p-lg rounded-xl border-t-2 border-t-primary hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md">dns</span>
+<h3 class="font-bold text-lg text-on-surface mb-sm">Service Discovery</h3>
+<p class="text-on-surface-variant text-sm">Gerenciamento automático de DNS e balanceamento de carga interno para comunicação entre microserviços.</p>
+</div>
+</div>
+</section>
+<!-- New Section: Arquitetura Detalhada -->
+<section class="py-xl px-gutter bg-surface-container-low" id="arquitetura">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Arquitetura Detalhada</h2>
+<p class="text-on-surface-variant">Os componentes que garantem o estado desejado (Desired State) do seu cluster.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-md">
+<div class="glass-card p-md rounded-xl flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">api</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">kube-apiserver</h4>
+<p class="text-sm text-on-surface-variant">A front-end do control plane. Todas as interações (kubectl, dashboard) passam por aqui.</p>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">database</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">etcd</h4>
+<p class="text-sm text-on-surface-variant">Armazenamento chave-valor altamente disponível que guarda todos os dados do cluster.</p>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">kube-scheduler</h4>
+<p class="text-sm text-on-surface-variant">Observa novos Pods e escolhe o melhor Node para executá-los baseado em recursos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New Section: Segurança e Governança -->
+<section class="py-xl px-gutter" id="seguranca">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-lg items-center">
+<div class="space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Segurança e Governança</h2>
+<p class="text-body-md text-on-surface-variant">
+                        Manter um cluster seguro exige camadas de controle rigorosas para evitar acessos não autorizados e movimentação lateral.
+                    </p>
+<div class="space-y-sm">
+<div class="flex gap-md p-md glass-card rounded-xl border-l-4 border-l-primary">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+<div>
+<h4 class="font-bold text-on-surface">RBAC (Role-Based Access Control)</h4>
+<p class="text-sm text-on-surface-variant">Controle fino de permissões. Defina quem pode ler, criar ou deletar recursos em namespaces específicos.</p>
+</div>
+</div>
+<div class="flex gap-md p-md glass-card rounded-xl border-l-4 border-l-primary">
+<span class="material-symbols-outlined text-primary">lan</span>
+<div>
+<h4 class="font-bold text-on-surface">Network Policies</h4>
+<p class="text-sm text-on-surface-variant">O "firewall" do Kubernetes. Controle o tráfego de entrada e saída entre Pods, isolando ambientes sensíveis.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="glass-card rounded-2xl p-lg bg-gradient-to-br from-surface-container to-surface flex flex-col items-center">
+<span class="material-symbols-outlined text-[120px] text-primary/20 absolute">verified_user</span>
+<div class="relative z-10 text-center space-y-md">
+<div class="w-20 h-20 bg-primary/20 rounded-full mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">lock</span>
+</div>
+<h3 class="font-headline-md text-on-surface">Zero Trust Architecture</h3>
+<p class="text-sm text-on-surface-variant">Nenhuma aplicação confia em outra por padrão. Tudo é autenticado e autorizado via mTLS e Service Mesh.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Como usar? (Expanded) -->
+<section class="py-xl px-gutter bg-surface-container-low" id="comousar">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Como usar?</h2>
+<p class="text-on-surface-variant">Siga este fluxo de trabalho simplificado para levar sua aplicação ao cluster.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Step 1 -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-sm">1</div>
+<h4 class="font-bold text-on-surface mb-xs">Definir a Imagem</h4>
+<p class="text-sm text-on-surface-variant">Crie um <code class="text-primary-fixed-dim">Dockerfile</code> otimizado com todas as dependências da aplicação.</p>
+</div>
+<!-- Step 2 (Expanded) -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-sm">2</div>
+<h4 class="font-bold text-on-surface mb-xs">Criar o Manifesto</h4>
+<p class="text-sm text-on-surface-variant">Escreva arquivos <code class="text-primary-fixed-dim">YAML</code> estruturados. Use <strong>Labels e Selectors</strong> para vincular Deployments a Services.</p>
+</div>
+<!-- Step 3 -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-sm">3</div>
+<h4 class="font-bold text-on-surface mb-xs">Implantar (Apply)</h4>
+<p class="text-sm text-on-surface-variant">Use o comando <code class="text-primary-fixed-dim">kubectl apply -f</code> para sincronizar o estado desejado com o cluster.</p>
+</div>
+<!-- Step 4 -->
+<div class="glass-card p-md rounded-xl flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-sm">4</div>
+<h4 class="font-bold text-on-surface mb-xs">Monitorar &amp; Escalar</h4>
+<p class="text-sm text-on-surface-variant">Acompanhe a saúde via Prometheus e deixe o HPA gerenciar a carga automaticamente.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- New Section: Ecosistema CNCF -->
+<section class="py-xl px-gutter bg-surface-container-lowest" id="ecossistema">
+<div class="max-w-container-max mx-auto text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Ecossistema CNCF</h2>
+<p class="text-on-surface-variant mb-lg">O Kubernetes é o centro de uma vasta galáxia de ferramentas open-source.</p>
+<div class="grid md:grid-cols-3 gap-md">
+<div class="p-lg glass-card rounded-xl hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">package_2</span>
+<h4 class="font-bold text-on-surface mb-xs">Helm</h4>
+<p class="text-sm text-on-surface-variant">O gerenciador de pacotes para Kubernetes. Compartilhe e instale aplicações complexas via Charts.</p>
+</div>
+<div class="p-lg glass-card rounded-xl hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">insights</span>
+<h4 class="font-bold text-on-surface mb-xs">Prometheus</h4>
+<p class="text-sm text-on-surface-variant">O padrão de ouro para monitoramento e alertas de métricas em ambientes Cloud Native.</p>
+</div>
+<div class="p-lg glass-card rounded-xl hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">terminal</span>
+<h4 class="font-bold text-on-surface mb-xs">ArgoCD</h4>
+<p class="text-sm text-on-surface-variant">Implementação de GitOps. Sincronize seu repositório Git diretamente com o cluster.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Architecture Visual (Updated) -->
+<section class="py-xl px-gutter bg-surface overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Hierarquia do Cluster</h2>
+<p class="text-on-surface-variant">Entenda as unidades fundamentais de abstração.</p>
+</div>
+<div class="flex flex-col md:flex-row justify-center items-start gap-xl relative">
+<div class="flex flex-col items-center text-center w-full md:w-1/3">
+<div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mb-md shadow-[0_0_30px_rgba(50,108,229,0.3)] relative pipeline-dot">
+<span class="material-symbols-outlined text-white text-3xl">cloud_done</span>
+</div>
+<h4 class="font-bold text-lg mb-xs">Cluster</h4>
+<p class="text-sm text-on-surface-variant px-md">A infraestrutura completa unificada sob o Control Plane.</p>
+</div>
+<div class="flex flex-col items-center text-center w-full md:w-1/3">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest border border-primary flex items-center justify-center mb-md relative pipeline-dot">
+<span class="material-symbols-outlined text-primary text-3xl">storage</span>
+</div>
+<h4 class="font-bold text-lg mb-xs">Nodes</h4>
+<p class="text-sm text-on-surface-variant px-md">As máquinas de trabalho que hospedam o runtime de container.</p>
+</div>
+<div class="flex flex-col items-center text-center w-full md:w-1/3">
+<div class="w-20 h-20 rounded-full bg-secondary-container border border-outline flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">deployed_code</span>
+</div>
+<h4 class="font-bold text-lg mb-xs">Pods</h4>
+<p class="text-sm text-on-surface-variant px-md">A menor unidade atômica: um ou mais containers compartilhando IP e Storage.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-gutter relative overflow-hidden">
+<div class="absolute inset-0 accent-gradient opacity-10"></div>
+<div class="max-w-[800px] mx-auto text-center relative z-10 space-y-md">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Pronto para a Próxima Geração?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Junte-se a milhares de desenvolvedores que estão transformando suas carreiras com tecnologias Cloud Native.</p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<button class="accent-gradient text-white px-lg py-md rounded-lg font-bold text-body-lg hover:scale-105 transition-all">
+                    Matricule-se Agora
+                </button>
+<button class="bg-surface-container-high text-on-surface px-lg py-md rounded-lg font-bold text-body-lg border border-outline-variant hover:bg-surface-bright transition-colors">
+                    Falar com Consultor
+                </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl border-t border-outline-variant bg-surface-container-low">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md px-gutter max-w-container-max mx-auto">
+<div class="space-y-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">hub</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">CloudNative.edu</span>
+</div>
+<p class="text-on-surface-variant text-sm max-w-xs">
+                Capacitando engenheiros de plataforma através de educação técnica profunda e atualizada.
+            </p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">© 2024 CloudNative.edu - Orchestration Simplified</p>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<h5 class="font-bold text-on-surface text-sm uppercase tracking-wider mb-sm">Explorar</h5>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-sm" href="#oquee">Arquitetura</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-sm" href="#seguranca">Segurança</a>
+</div>
+<div class="space-y-xs">
+<h5 class="font-bold text-on-surface text-sm uppercase tracking-wider mb-sm">Recursos</h5>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Labs</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Mentoria</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(card);
+    });
+</script>
+</body></html>
